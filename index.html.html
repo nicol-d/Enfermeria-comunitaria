@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Enfermería Comunitaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide { display: none; }
+        .slide.active { display: flex; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media print {
+            .no-print { display: none !important; }
+            .slide { display: block !important; page-break-after: always; min-height: auto !important; height: auto !important; box-shadow: none !important; background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans min-h-screen flex flex-col justify-between p-2 md:p-6">
+
+    <!-- CONTENEDOR DE DIAPOSITIVAS (Proporción 16:9 optimizada para proyectores) -->
+    <div class="w-full max-w-5xl mx-auto bg-slate-50 rounded-3xl shadow-2xl flex-grow flex flex-col overflow-hidden relative border border-slate-700/30 min-h-[580px]">
+        
+        <!-- DIAPOSITIVA 1: TÍTULO IMPACTANTE -->
+        <div class="slide active flex-grow flex flex-col justify-center p-8 md:p-16 bg-gradient-to-br from-teal-900 via-slate-900 to-emerald-950 text-white relative">
+            <div class="space-y-4 max-w-3xl">
+                <span class="px-3 py-1 bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold uppercase tracking-widest rounded-full">
+                    Atención Primaria de la Salud
+                </span>
+                <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight">
+                    Enfermería comunitaria:
+                </h1>
+                <p class="text-xl md:text-3xl text-emerald-200 font-light italic">
+                    “cuidando personas, transformando comunidades”
+                </p>
+                <div class="pt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                    <div class="p-3 bg-white/5 rounded-xl border border-white/10">👩‍⚕️ Enfermera + Comunidad</div>
+                    <div class="p-3 bg-white/5 rounded-xl border border-white/10">👨‍👩‍👧‍👦 Enfoque Familiar</div>
+                    <div class="p-3 bg-white/5 rounded-xl border border-white/10">💉 Vacunación Activa</div>
+                    <div class="p-3 bg-white/5 rounded-xl border border-white/10">📢 Charla Educativa</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 2: ¿QUÉ HACE LA ENFERMERÍA COMUNITARIA? -->
+        <div class="slide flex-grow flex flex-col justify-between p-8 md:p-12 bg-white">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3 border-b pb-3 border-slate-100">
+                    <span class="text-2xl">🩺</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">¿Qué hace la Enfermería Comunitaria?</h2>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Visualización del Rol Profesional Activo</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-500">Haz clic en cualquier rol durante tu defensa para ampliar la explicación:</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div onclick="showDetail('💉 Inmunización masiva y control de calendarios en todas las etapas vitales.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">💉 Vacunación</div>
+                    <div onclick="showDetail('📚 Talleres de autocuidado, lactancia materna y prevención primaria.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">📚 Educación sanitaria</div>
+                    <div onclick="showDetail('🩺 Monitoreo de tensión, glucemias y cribados de salud escolar.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">🩺 Controles preventivos</div>
+                    <div onclick="showDetail('❤️ Fomento de la actividad física, alimentación sana y salud mental.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">❤️ Hábitos saludables</div>
+                    <div onclick="showDetail('🏘️ Diagnósticos de salud participativos junto a líderes vecinales.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">🏘️ Trabajo comunitario</div>
+                    <div onclick="showDetail('🤝 Visitas domiciliarias programadas y soporte a entornos vulnerables.')" class="p-4 bg-slate-50 hover:bg-teal-50 border border-slate-200 rounded-xl cursor-pointer transition-all font-bold text-sm text-slate-800 text-center">🤝 Acompañamiento</div>
+                </div>
+            </div>
+            <div id="slide2-box" class="p-3 bg-slate-900 text-white rounded-xl text-xs text-center hidden min-h-[40px] flex items-center justify-center"></div>
+        </div>
+
+        <!-- DIAPOSITIVA 3: DETERMINANTES SOCIALES -->
+        <div class="slide flex-grow flex flex-col justify-between p-8 md:p-12 bg-white">
+            <div class="space-y-4 w-full">
+                <div class="flex items-center gap-3 border-b pb-3 border-slate-100">
+                    <span class="text-2xl">🌱</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Determinantes Sociales de la Salud</h2>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">El Núcleo del Criterio Epidemiológico</p>
+                    </div>
+                </div>
+                <div class="bg-amber-500/10 border border-amber-500/20 text-amber-800 p-3 rounded-xl text-center font-bold text-sm">
+                    “La salud también depende de…”
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-center">
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">🏠 Vivienda Digna</div>
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">🍎 Alimentación</div>
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">📖 Educación</div>
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">💼 Trabajo Estable</div>
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">🌱 Ambiente Saludable</div>
+                    <div class="p-4 bg-slate-50 border rounded-xl font-bold text-xs">🏥 Acceso a la Salud</div>
+                </div>
+            </div>
+            
+            <div class="p-4 bg-gradient-to-r from-emerald-800 to-teal-900 rounded-xl text-white text-center text-xs font-medium">
+                “La enfermería comunitaria trabaja para reducir desigualdades y promover la equidad.”
+                <div class="mt-1.5 flex justify-center gap-4 text-[9px] text-emerald-300 font-bold uppercase tracking-widest">
+                    <span>Paradigma de Transformación</span> • <span>OMS</span> • <span>OPS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 4: FUNDAMENTO TEÓRICO -->
+        <div class="slide flex-grow flex flex-col justify-center p-8 md:p-12 bg-slate-50">
+            <div class="max-w-2xl mx-auto space-y-6 w-full">
+                <div class="text-center space-y-1">
+                    <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Sustento e Integración Teórica</h2>
+                    <p class="text-xs text-teal-600 font-bold uppercase tracking-wider">Evidencia científica de la práctica enfermera</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-white border rounded-xl shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span>Carta de Ottawa</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Estrategias políticas intersectoriales para la promoción de la salud de las poblaciones.</p>
+                    </div>
+                    <div class="p-4 bg-white border rounded-xl shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>APS (Atención Primaria)</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Garantía de asistencia esencial, universal, participativa y equitativa.</p>
+                    </div>
+                    <div class="p-4 bg-white border rounded-xl shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Modelo de Nola Pender</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Comprensión de los factores cognitivos que guían las conductas promotoras de salud.</p>
+                    </div>
+                    <div class="p-4 bg-white border rounded-xl shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Paradigma de Transformación</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Enfoque holístico donde la persona coevoluciona de forma constante con su entorno.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIAPOSITIVA 5: CONCLUSIÓN Y CIERRE -->
+        <div class="slide flex-grow flex flex-col justify-center p-8 md:p-16 bg-gradient-to-tr from-slateCustom-900 to-slate-950 text-white text-center relative bg-slate-900">
+            <div class="max-w-3xl mx-auto space-y-8">
+                <div class="space-y-3">
+                    <p class="font-serif text-xl md:text-3xl italic text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                        “Una buena salud es el mejor recurso para el progreso personal, económico y social.”
+                    </p>
+                    <span class="block text-xs font-bold text-teal-400 uppercase tracking-widest">
+                        — Organización Mundial de la Salud
+                    </span>
+                </div>
+                
+                <div class="w-16 h-px bg-slate-700 mx-auto"></div>
+                
+                <div class="space-y-2">
+                    <p class="text-2xl md:text-4xl font-extrabold tracking-tight text-emerald-400 uppercase">
+                        “Las enfermeras empoderadas salvan vidas”
+                    </p>
+                    <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        — Consejo Internacional de Enfermería 2026
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROL DE NAVEGACIÓN DE DIAPOSITIVAS -->
+        <div class="no-print bg-slate-100 border-t border-slate-200 px-6 py-4 flex items-center justify-between z-20">
+            <div class="text-xs font-bold text-slate-500 font-mono">
+                DIAPOSITIVA <span id="current-slide-num">1</span> / 5
+            </div>
+            <div class="flex gap-2">
+                <button onclick="changeSlide(-1)" class="px-4 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg transition-all select-none">
+                    ◀ Anterior
+                </button>
+                <button onclick="changeSlide(1)" class="px-4 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg transition-all select-none shadow-sm">
+                    Siguiente ▶
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- BOTÓN COMPLEMENTARIO PARA DESCARGAR O IMPRIMIR TODO EN PDF -->
+    <div class="no-print max-w-5xl w-full mx-auto mt-4 text-right">
+        <button onclick="window.print()" class="text-xs bg-slate-800 text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-slate-700 font-semibold transition-all">
+            🖨️ Imprimir todas las diapositivas (PDF)
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const numDisplay = document.getElementById('current-slide-num');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            if (currentSlide >= slides.length) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            numDisplay.textContent = currentSlide + 1;
+            
+            // Limpiar interacciones al cambiar
+            document.getElementById('slide2-box').classList.add('hidden');
+        }
+
+        function showDetail(text) {
+            const box = document.getElementById('slide2-box');
+            box.textContent = text;
+            box.classList.remove('hidden');
+        }
+
+        // Navegación con flechas del teclado para mayor comodidad al exponer
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
